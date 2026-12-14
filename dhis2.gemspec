@@ -22,6 +22,7 @@ Gem::Specification.new do |spec|
   spec.require_paths = ["lib"]
 
   spec.add_dependency "rest-client"
+  spec.add_dependency "ostruct" # bundled gem from ruby 4.0 (lib/dhis2.rb requires it)
   spec.add_dependency "dry-schema", ">= 1.11", "< 2" # 1.13 last for ruby 2.7
 
   spec.add_development_dependency "bundler"
