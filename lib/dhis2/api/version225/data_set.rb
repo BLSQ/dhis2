@@ -13,12 +13,12 @@ module Dhis2
         include ::Dhis2::Api::Shared::SaveValidator
         include ::Dhis2::Api::Shared::DataSet
 
-        Schema = Dry::Validation.Schema do
+        Schema = Dry::Schema.define do
           required(:name).filled
           required(:period_type).value(
             included_in?: ::Dhis2::Api::Version225::Constants.period_types
           )
-          required(:category_combo).schema do
+          required(:category_combo).hash do
             required(:id).filled
           end
         end

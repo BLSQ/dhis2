@@ -15,14 +15,17 @@ Gem::Specification.new do |spec|
   spec.homepage      = "http://github.com/blsq/dhis2"
   spec.license       = "MIT"
 
-  spec.files         = `git ls-files -z`.split("\x0").reject { |f| f.match(%r{^(test|spec|features)/}) }
+  # no `git ls-files`: bundler evaluates the gemspec at runtime for path/git sources, git may be missing there
+  spec.files         = Dir["lib/**/*.rb", "*.md", "LICENSE.txt", "dhis2.gemspec"]
   spec.bindir        = "exe"
   spec.executables   = spec.files.grep(%r{^exe/}) { |f| File.basename(f) }
   spec.require_paths = ["lib"]
 
   spec.add_dependency "rest-client"
-  spec.add_dependency "dry-validation", "0.11.1"
+  spec.add_dependency "dry-schema", ">= 1.11", "< 2" # 1.13 last for ruby 2.7
 
+  spec.add_development_dependency "bundler"
+  spec.add_development_dependency "rake"
   spec.add_development_dependency "minitest", "~> 5.0"
   spec.add_development_dependency "minitest-reporters"
   spec.add_development_dependency "faker", "~> 1.6", ">= 1.6.3"
@@ -32,6 +35,6 @@ Gem::Specification.new do |spec|
 
   spec.add_development_dependency "rspec"
   spec.add_development_dependency "webmock", "3.1.0"
-  spec.add_development_dependency "simplecov", "< 0.18.0"
+  spec.add_development_dependency "simplecov", "~> 0.22" # 0.9 uses Fixnum (removed in ruby 3.2)
   spec.add_development_dependency "rest-client-logger"
 end

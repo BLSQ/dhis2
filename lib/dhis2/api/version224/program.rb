@@ -11,12 +11,12 @@ module Dhis2
         include ::Dhis2::Api::Deletable
         include ::Dhis2::Api::Version224::SaveValidator
 
-        Schema = Dry::Validation.Schema do
+        Schema = Dry::Schema.define do
           required(:name).filled
           required(:program_type).value(
             included_in?: ::Dhis2::Api::Version224::Constants.program_types
           )
-          required(:category_combo).schema do
+          required(:category_combo).hash do
             required(:id).filled
           end
         end

@@ -9,14 +9,12 @@ module Dhis2
         include ::Dhis2::Api::Version224::SaveValidator
         include ::Dhis2::Api::Shared::DataValueSet
 
-        Schema = Dry::Validation.Schema do
-          required(:data_values).each do
-            schema do
-              required(:value).filled
-              required(:period).filled
-              required(:org_unit).filled
-              required(:data_element).filled
-            end
+        Schema = Dry::Schema.define do
+          required(:data_values).array(:hash) do
+            required(:value).filled
+            required(:period).filled
+            required(:org_unit).filled
+            required(:data_element).filled
           end
         end
       end

@@ -13,8 +13,8 @@ module Dhis2
         include ::Dhis2::Api::Version224::SaveValidator
         include ::Dhis2::Api::Shared::CategoryOptionCombo
 
-        Schema = Dry::Validation.Schema do
-          required(:category_combo).schema do
+        Schema = Dry::Schema.define do
+          required(:category_combo).hash do
             required(:id).filled
           end
         end

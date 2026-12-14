@@ -14,7 +14,7 @@ module Dhis2
 
         module ClassMethods
           def default(client)
-            find_by(client, name: "default")
+            find_by(client, { name: "default" }) # braces: a hash, not keywords (ruby 3)
           end
         end
       end
